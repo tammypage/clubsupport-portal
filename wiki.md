@@ -21,7 +21,7 @@ VSCodeとコンテナの連携設定を記述します。
 コンテナの構成を定義します。
 
 * volumes: プロジェクトの親フォルダ（ワークスペース）をコンテナ内のドキュメントルート（例: `/var/www/html`）にマウントします。
-* データベースとなる`mariadb:10`を同時に起動します。
+* データベースとなる`mariadb:11.4`を同時に起動します。
 
 ## launch.json
 デバッガーの設定を記述します。
@@ -36,6 +36,10 @@ VSCodeとコンテナの連携設定を記述します。
 ## DDL作成
 
 `mysqldump --skip-ssl  -h db -u tmc_clubsupport -p --no-data --routines tmc_clubsupport > db/schema_full.sql`
+
+## DBの文字コード設定
+
+`--character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci --character-set-collations=utf8mb4=utf8mb4_general_ci`
 
 ## DBリセット
 
